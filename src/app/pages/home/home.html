@@ -1,0 +1,34 @@
+<p>{{ title() }} works!</p>
+
+<h2>Employees</h2>
+<button (click)="createEmployee()">Create</button>
+<table *ngIf="items.length > 0; else noData">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Name</th>
+			<th>Department</th>
+            <th>Salary</th>
+            <th>Action</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr *ngFor="let e of items">
+			<td>{{ e.id }}</td>
+			<td>{{ e.name }}</td>
+			<td>{{ e.department }}</td>
+            <td>{{ e.salary }}</td>
+			<td>
+				<ng-container *ngIf="e.id != null; else noActions">
+					<button (click)="deleteEmployee(e.id)">Delete</button> |
+					<button (click)="updateEmployee(e.id)">Update</button>
+				</ng-container>
+				<ng-template #noActions>—</ng-template>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<ng-template #noData>
+	<p>No employees found.</p>
+</ng-template>
